@@ -22,6 +22,7 @@ window.MEMBERS = [
     name: "Cong-Thanh Vu",
     suffix: "Ph.D.",
     pubName: "Cong-Thanh Vu",
+    hIndex: 6,  // Google Scholar and Scopus
     website: "https://vuthanhcdt.github.io/",
     role: "RASL — Robotics and Autonomous Systems Lab",
     photo: "assets/avatar-cutout.png?v=1",
@@ -58,17 +59,17 @@ window.MEMBERS = [
       suffix: "",
       prefix: "TS.",
       role: "RASL — Phòng thí nghiệm Robot và Hệ thống Tự hành",
-      summary: "Vũ Công Thành nhận bằng Đại học và Thạc sĩ ngành Kỹ thuật Cơ điện tử tại Trường Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam, lần lượt vào các năm 2019 và 2021, và bằng Tiến sĩ ngành Kỹ thuật Cơ khí tại Đại học Quốc lập Thành Công (NCKU), Đài Nam, Đài Loan, năm 2026. Các hướng nghiên cứu chính của anh gồm tương tác người – robot, điều hướng có nhận thức về con người và điều hướng xã hội trong môi trường đông người, robot nông nghiệp, robot đi bằng chân và học máy cho robot, tập trung vào những robot biết thấu hiểu, hỗ trợ và làm việc cùng con người trong môi trường thực tế. Anh từng nhận Giải thưởng Nghiên cứu sinh Tiến sĩ Xuất sắc của NCKU năm 2026. Anh là phản biện cho các tạp chí IEEE/ASME Transactions on Mechatronics, IEEE Transactions on Systems, Man, and Cybernetics: Systems và các hội nghị lớn về robot như ICRA và IROS.",
+      summary: "Vũ Công Thành nhận bằng Đại học và Thạc sĩ ngành Kỹ thuật Cơ điện tử tại Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam, lần lượt vào các năm 2019 và 2021, và bằng Tiến sĩ ngành Kỹ thuật Cơ khí tại Đại học Quốc lập Thành Công (NCKU), Đài Nam, Đài Loan, năm 2026. Các hướng nghiên cứu chính của anh gồm tương tác người – robot, điều hướng có nhận thức về con người và điều hướng xã hội trong môi trường đông người, robot nông nghiệp, robot đi bằng chân và học máy cho robot, tập trung vào những robot biết thấu hiểu, hỗ trợ và làm việc cùng con người trong môi trường thực tế. Anh từng nhận Giải thưởng Nghiên cứu sinh Tiến sĩ Xuất sắc của NCKU năm 2026. Anh là phản biện cho các tạp chí IEEE/ASME Transactions on Mechatronics, IEEE Transactions on Systems, Man, and Cybernetics: Systems và các hội nghị lớn về robot như ICRA và IROS.",
       interests: ["Tương tác người – robot", "Điều hướng giữa con người", "Robot nông nghiệp", "Robot đi bằng chân", "Học máy cho robot", "Vision–Language–Action"],
       education: [
         { what: "Tiến sĩ ngành Kỹ thuật Cơ khí", where: "Đại học Quốc lập Thành Công (NCKU), Đài Nam, Đài Loan", badge: "Hạng 191 thế giới (QS)", advisor: { name: "GS. Yen-Chen Liu" } },
-        { what: "Thạc sĩ ngành Kỹ thuật Cơ điện tử", where: "Trường Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam", advisor: { name: "PGS. Anh-Tu Nguyen" } },
-        { what: "Đại học ngành Kỹ thuật Cơ điện tử", where: "Trường Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam", advisor: { name: "PGS. Anh-Tu Nguyen" } }
+        { what: "Thạc sĩ ngành Kỹ thuật Cơ điện tử", where: "Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam", advisor: { name: "PGS. Anh-Tu Nguyen" } },
+        { what: "Đại học ngành Kỹ thuật Cơ điện tử", where: "Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam", advisor: { name: "PGS. Anh-Tu Nguyen" } }
       ],
       experience: [
         { what: "Trợ lý nghiên cứu (nghiên cứu sinh)", where: "Khoa Cơ khí, Đại học Quốc lập Thành Công, Đài Loan" },
         { what: "Trợ lý nghiên cứu", where: "Khoa Cơ khí, Trường Đại học Kinh tế – Kỹ thuật Công nghiệp, Việt Nam" },
-        { what: "Trợ lý nghiên cứu (học viên cao học)", where: "Khoa Cơ khí, Trường Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam" }
+        { what: "Trợ lý nghiên cứu (học viên cao học)", where: "Khoa Cơ khí, Đại học Công nghiệp Hà Nội (HaUI), Hà Nội, Việt Nam" }
       ],
       honors: [
         { what: "Giải thưởng Nghiên cứu sinh Tiến sĩ Xuất sắc", where: "Đại học Quốc lập Thành Công" },

@@ -1,1 +1,1 @@
-window.SITE_UPDATED = "2026-11-13";
+window.SITE_UPDATED = "2026-12-03";

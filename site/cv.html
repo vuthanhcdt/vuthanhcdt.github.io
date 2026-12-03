@@ -276,8 +276,8 @@ a.pt:hover{color:var(--accent)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="assets/pubs.js?v=6a7fdb9d"></script>
-<script src="assets/members.js?v=21045e3e"></script>
-<script src="assets/site-meta.js?v=66db9015"></script>
+<script src="assets/members.js?v=df3c04ba"></script>
+<script src="assets/site-meta.js?v=fc4f2e44"></script>
 <script>
 (() => {
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -293,7 +293,7 @@ const L = VI ? {
   profile: "Giới thiệu", edu: "Học vấn", exp: "Kinh nghiệm nghiên cứu", pubs: "Công bố khoa học", honors: "Giải thưởng &amp; Học bổng", service: "Hoạt động học thuật",
   journal: "Bài báo tạp chí", top: "Kỷ yếu hội nghị hàng đầu", other: "Kỷ yếu hội nghị khác", conf: "Kỷ yếu hội nghị", pre: "Bản thảo (preprint)",
   published: n => `${n} đã công bố`, advisor: "Người hướng dẫn", scan: "Quét để truy cập", open: "Mở", updated: "Cập nhật",
-  kPeer: "Bài báo có bình duyệt", kJour: "Bài báo tạp chí", kTop: "Bài hội nghị hàng đầu", kConf: "Bài báo hội nghị", kPre: "Bản thảo (preprint)", urHead: "Bản thảo tạp chí", urRev: "đang chỉnh sửa (revision)", urRes: "đã nộp bản chỉnh sửa", urRew: "đang phản biện",
+  kH: "h-index (Scholar, Scopus)", kPeer: "Bài báo có bình duyệt", kJour: "Bài báo tạp chí", kTop: "Bài hội nghị hàng đầu", kConf: "Bài báo hội nghị", kPre: "Bản thảo (preprint)", urHead: "Bản thảo tạp chí", urRev: "đang chỉnh sửa (revision)", urRes: "đã nộp bản chỉnh sửa", urRew: "đang phản biện",
   submitted: "nộp", review: "Đang phản biện", revision: "Đang chỉnh sửa (revision)", resub: "Đã nộp bản chỉnh sửa", portrait: "Ảnh chân dung",
   patents: "Bằng sáng chế", pending: "Đang chuẩn bị hồ sơ", ptLine: (n, chip) => `<b>Đang chuẩn bị hồ sơ cho ${n} bằng sáng chế</b>`,
   pwH: "CV đầy đủ", pwP: "Bao gồm các bản thảo đang được phản biện hoặc chỉnh sửa và các bằng sáng chế đang chuẩn bị hồ sơ. Nhập mật khẩu để mở.", pwPh: "Mật khẩu",
@@ -303,7 +303,7 @@ const L = VI ? {
   profile: "Profile", edu: "Education", exp: "Research Experience", pubs: "Publications", honors: "Honors &amp; Awards", service: "Professional Service",
   journal: "Journal Articles", top: "Top-tier Conference Proceedings", other: "Other Conference Proceedings", conf: "Conference Proceedings", pre: "Preprints",
   published: n => `${n} published`, advisor: "Advisor", scan: "Scan to visit", open: "Open", updated: "Updated",
-  kPeer: "Peer-reviewed", kJour: "Journal", kTop: "Top-tier conf.", kConf: "Conference", kPre: "Preprint", urHead: "Journal manuscripts", urRev: "under revision", urRes: "revision submitted", urRew: "under review",
+  kH: "h-index (Scholar, Scopus)", kPeer: "Peer-reviewed", kJour: "Journal", kTop: "Top-tier conf.", kConf: "Conference", kPre: "Preprint", urHead: "Journal manuscripts", urRev: "under revision", urRes: "revision submitted", urRew: "under review",
   submitted: "submitted", review: "", revision: "", resub: "Revision submitted", portrait: "Portrait of",
   patents: "Patents", pending: "In preparation", ptLine: (n, chip) => `<b>${n} patent${n === 1 ? "" : "s"}</b>${chip}`,
   pwH: "Full CV", pwP: "", pwPh: "Password", cancel: "Cancel", unlock: "Unlock", checking: "Checking…", wrong: "Wrong password. Please try again.", locale: "en-US"
@@ -478,6 +478,7 @@ const render = (UR, PT) => { FULL = !!UR; root.innerHTML = `<article class="shee
       ${CT.length ? `<div><b>${CT.length}</b><span>${L.kTop}</span></div>` : ""}
       <div><b>${C.length}</b><span>${L.kConf}</span></div>
       ${R.length ? `<div><b>${R.length}</b><span>${L.kPre}</span></div>` : ""}
+      ${m.hIndex ? `<div><b>${m.hIndex}</b><span>${L.kH}</span></div>` : ""}
     </div>` : ""}
     ${urStats(UR)}
   </header>

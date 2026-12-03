@@ -3,7 +3,7 @@
 import re
 
 NCKU = 'Đại học Quốc lập Thành Công (NCKU)'
-HAUI = 'Trường Đại học Công nghiệp Hà Nội (HaUI)'
+HAUI = 'Đại học Công nghiệp Hà Nội (HaUI)'
 
 TITLES = {
     'Publications · RASL': 'Công bố khoa học · RASL',
