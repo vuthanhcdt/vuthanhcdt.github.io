@@ -293,7 +293,7 @@ const L = VI ? {
   profile: "Giới thiệu", edu: "Học vấn", exp: "Kinh nghiệm nghiên cứu", pubs: "Công bố khoa học", honors: "Giải thưởng &amp; Học bổng", service: "Hoạt động học thuật",
   journal: "Bài báo tạp chí", top: "Kỷ yếu hội nghị hàng đầu", other: "Kỷ yếu hội nghị khác", conf: "Kỷ yếu hội nghị", pre: "Bản thảo (preprint)",
   published: n => `${n} đã công bố`, advisor: "Người hướng dẫn", scan: "Quét để truy cập", open: "Mở", updated: "Cập nhật",
-  kH: 'h-index<br><span style="white-space:nowrap">Scholar, Scopus</span>', kPeer: "Bài báo có bình duyệt", kJour: "Bài báo tạp chí", kTop: "Bài hội nghị hàng đầu", kConf: "Bài báo hội nghị", kPre: "Bản thảo (preprint)", urHead: "Bản thảo tạp chí", urRev: "đang chỉnh sửa (revision)", urRes: "đã nộp bản chỉnh sửa", urRew: "đang phản biện",
+  topTag: "Hội nghị hàng đầu", kH: 'h-index<br><span style="white-space:nowrap">Scholar, Scopus</span>', kPeer: "Bài báo có bình duyệt", kJour: "Bài báo tạp chí", kTop: "Bài hội nghị hàng đầu", kConf: "Bài báo hội nghị", kPre: "Bản thảo (preprint)", urHead: "Bản thảo tạp chí", urRev: "đang chỉnh sửa (revision)", urRes: "đã nộp bản chỉnh sửa", urRew: "đang phản biện",
   submitted: "nộp", review: "Đang phản biện", revision: "Đang chỉnh sửa (revision)", resub: "Đã nộp bản chỉnh sửa", portrait: "Ảnh chân dung",
   patents: "Bằng sáng chế", pending: "Đang chuẩn bị hồ sơ", ptLine: (n, chip) => `<b>Đang chuẩn bị hồ sơ cho ${n} bằng sáng chế</b>`,
   pwH: "CV đầy đủ", pwP: "Bao gồm các bản thảo đang được phản biện hoặc chỉnh sửa và các bằng sáng chế đang chuẩn bị hồ sơ. Nhập mật khẩu để mở.", pwPh: "Mật khẩu",
@@ -303,7 +303,7 @@ const L = VI ? {
   profile: "Profile", edu: "Education", exp: "Research Experience", pubs: "Publications", honors: "Honors &amp; Awards", service: "Professional Service",
   journal: "Journal Articles", top: "Top-tier Conference Proceedings", other: "Other Conference Proceedings", conf: "Conference Proceedings", pre: "Preprints",
   published: n => `${n} published`, advisor: "Advisor", scan: "Scan to visit", open: "Open", updated: "Updated",
-  kH: 'h-index<br><span style="white-space:nowrap">Scholar, Scopus</span>', kPeer: "Peer-reviewed", kJour: "Journal", kTop: "Top-tier conf.", kConf: "Conference", kPre: "Preprint", urHead: "Journal manuscripts", urRev: "under revision", urRes: "revision submitted", urRew: "under review",
+  topTag: "Top-tier", kH: 'h-index<br><span style="white-space:nowrap">Scholar, Scopus</span>', kPeer: "Peer-reviewed", kJour: "Journal", kTop: "Top-tier conf.", kConf: "Conference", kPre: "Preprint", urHead: "Journal manuscripts", urRev: "under revision", urRes: "revision submitted", urRew: "under review",
   submitted: "submitted", review: "", revision: "", resub: "Revision submitted", portrait: "Portrait of",
   patents: "Patents", pending: "In preparation", ptLine: (n, chip) => `<b>${n} patent${n === 1 ? "" : "s"}</b>${chip}`,
   pwH: "Full CV", pwP: "", pwPh: "Password", cancel: "Cancel", unlock: "Unlock", checking: "Checking…", wrong: "Wrong password. Please try again.", locale: "en-US"
@@ -409,7 +409,7 @@ const CT = C.filter(p => TOP.includes(p.s)), CO = C.filter(p => !TOP.includes(p.
 let FULL = false;                                   // true while the password-protected full CV is shown
 const pubItem = (p, key) => {
   const title = p.u ? `<a class="pt" href="${esc(p.u)}">${esc(p.t)}</a>` : `<span class="pt">${esc(p.t)}</span>`;
-  const hl = FULL && p.h ? `<span class="hl">★ ${esc(p.h)}</span>` : "";   // journal ranking, shown next to the venue
+  const hl = p.h ? `<span class="hl">★ ${esc(p.h)}</span>` : (TOP.includes(p.s) ? `<span class="hl">★ ${L.topTag}</span>` : "");   // journal ranking / top-tier venue, shown next to the venue
   const doi = p.doi ? ` doi: <a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a>` : "";
   return `<div class="pub"><span class="k">[${key}]</span><div>${title}
     <div class="pa">${esc(p.a).replace(esc(me), `<b>${esc(me)}</b>`)}</div>
@@ -419,7 +419,7 @@ const group = (cls, label, list, prefix, start = 0) => list.length
   ? `<div class="pg ${cls}"><h3>${label}<em>${list.length}</em></h3>${list.map((p, i) => pubItem(p, prefix + (start + i + 1))).join("")}</div>` : "";
 
 const timeline = list => list?.length ? `<ul class="tl">${list.map(r =>
-  `<li><b>${esc(r.what)}</b>${r.when ? `<em class="when">${esc(vd(r.when))}</em>` : ""}<span>${esc(r.where || "")}${FULL && r.badge ? [].concat(r.badge).map(b => `<span class="hl">★ ${esc(b)}</span>`).join("") : ""}</span>${r.advisor ? `<span class="adv">${L.advisor}: <a href="${esc(r.advisor.url)}">${GS_MINI}${esc(r.advisor.name)}</a></span>` : ""}</li>`).join("")}</ul>` : "";
+  `<li><b>${esc(r.what)}</b>${r.when ? `<em class="when">${esc(vd(r.when))}</em>` : ""}<span>${esc(r.where || "")}${r.badge ? [].concat(r.badge).map(b => `<span class="hl">★ ${esc(b)}</span>`).join("") : ""}</span>${r.advisor ? `<span class="adv">${L.advisor}: <a href="${esc(r.advisor.url)}">${GS_MINI}${esc(r.advisor.name)}</a></span>` : ""}</li>`).join("")}</ul>` : "";
 /* one line per entry: bold title — where, date on the right */
 const rows = list => list?.length ? `<ul class="rows">${list.map(r =>
   `<li><span><b>${esc(r.what)}</b>${r.where ? ` — ${esc(r.where)}` : ""}</span>${r.when ? `<em>${esc(vd(r.when))}</em>` : ""}</li>`).join("")}</ul>` : "";
