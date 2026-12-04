@@ -38,12 +38,12 @@ window.MEMBERS = [
       { when: "2015 – 2019", what: "B.S. in Mechatronics Engineering", where: "Hanoi University of Industry (HaUI), Hanoi, Vietnam", advisor: { name: "Assoc. Prof. Anh-Tu Nguyen", url: "https://scholar.google.com/citations?user=2jZTByoAAAAJ" } }
     ],
     experience: [
-      { when: "Mar 2022 – Jun 2026", what: "Graduate Research Assistant", where: "Department of Mechanical Engineering, National Cheng Kung University, Taiwan" },
-      { when: "Aug 2021 – Feb 2022", what: "Research Assistant", where: "Department of Mechanical Engineering, University of Economics – Technology for Industries, Vietnam" },
-      { when: "Aug 2019 – Jun 2021", what: "Graduate Research Assistant", where: "Department of Mechanical Engineering, Hanoi University of Industry, Vietnam" }
+      { when: "2022 – 2026", what: "Graduate Research Assistant", where: "Department of Mechanical Engineering, National Cheng Kung University, Taiwan" },
+      { when: "2021 – 2022", what: "Research Assistant", where: "Department of Mechanical Engineering, University of Economics – Technology for Industries, Vietnam" },
+      { when: "2019 – 2021", what: "Graduate Research Assistant", where: "Department of Mechanical Engineering, Hanoi University of Industry, Vietnam" }
     ],
     honors: [
-      { when: "Oct 2026", what: "Excellent Doctoral Student Award", where: "National Cheng Kung University" },
+      { when: "2026", what: "Excellent Doctoral Student Award", where: "National Cheng Kung University" },
       { when: "2022 – 2026", what: "Full Scholarship", where: "National Cheng Kung University" },
       { when: "2024", what: "Travel Award", where: "National Science and Technology Council (NSTC), Taiwan" },
       { when: "2024", what: "Bronze Award, Smart Manufacturing Data Competition", where: "NCKU Alliance, Ministry of Education (MOE) Smart Manufacturing Cross-Domain Talent Cultivation Program, Taiwan" },
